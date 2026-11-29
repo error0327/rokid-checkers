@@ -12,11 +12,16 @@ Call out a move, watch your checker slide into place, and see what the computer 
 
 You need display-equipped Rokid Glasses paired with the [Hi Rokid app](https://store.rokid.com/pages/apps-download) and access to Toolbox. Menu labels can vary with the app and firmware version.
 
-![Illustrated installation path from the GitHub APK download to the installer in Hi Rokid Toolbox](docs/images/install-guide.png)
+The screenshots below show the relevant parts of the Hi Rokid app on Android.
 
 1. **Download the APK on your phone.** Tap [Download Rokid-Checkers.apk](https://github.com/error0327/rokid-checkers/releases/latest/download/Rokid-Checkers.apk) and save it in Downloads.
 2. **Open Toolbox.** With the glasses connected, open Hi Rokid and go to **Home** → **App Services** → **Toolbox**. Some versions show **Toolbox** right on Home. [Rokid Toolbox help](https://global.rokid.com/pages/faq)
-3. **Install to the glasses.** Choose the option to install apps on the glasses, select **Rokid-Checkers.apk** from Downloads, and follow the prompts.
+   <img src="docs/images/hi-rokid-toolbox.png" width="430" alt="Hi Rokid Toolbox showing the Glasses app management card">
+
+3. **Install to the glasses.** Tap **Glasses app management** → **Install a new app**, select **Rokid-Checkers.apk** from Downloads, and follow the prompts.
+
+   <img src="docs/images/hi-rokid-install-app.png" width="430" alt="Install a new app button in Hi Rokid Glasses app management">
+
 4. **Start a match.** In the glasses launcher, swipe to **Rokid Checkers** and tap. Swipe between **Easy**, **Normal**, and **Hard**, then tap to play.
 
    <img src="docs/images/undo-easy.png" width="210" alt="Rokid Checkers running on the Android emulator with an Easy match in progress">
