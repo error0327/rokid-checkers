@@ -1,0 +1,29 @@
+plugins {
+    id 'com.android.application' version '8.13.2'
+}
+
+android {
+    namespace 'com.rokidstarter.hello'
+    compileSdk 35
+
+    defaultConfig {
+        applicationId 'com.rokidstarter.hello'
+        minSdk 31
+        targetSdk 35
+        versionCode 15
+        versionName '0.2.13'
+        ndk {
+            abiFilters 'arm64-v8a', 'armeabi-v7a', 'x86_64'
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+
+dependencies {
+    implementation 'com.alphacephei:vosk-android:0.3.75'
+    testImplementation 'junit:junit:4.13.2'
+}
