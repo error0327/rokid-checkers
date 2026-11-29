@@ -2,7 +2,7 @@
 
 Call out a move, watch your checker slide into place, and see what the computer does next. Rokid Checkers brings single-player American checkers to display-equipped Rokid Glasses. Play a quick match with the side touchpad or speak board coordinates in English.
 
-<img src="docs/images/undo-easy.png" width="230" alt="Easy mode midway through a match with Undo 3 selected"> <img src="docs/images/game-over-player-wins.png" width="230" alt="Game Over showing You won, Restart and Exit"> <img src="docs/images/game-over-computer-wins.png" width="230" alt="Game Over showing Computer wins, Restart and Exit">
+<img src="docs/images/undo-easy.png" width="230" alt="Easy mode midway through a match with Undo 3 selected"> <img src="docs/images/game-over-player-wins.png" width="230" alt="Game Over showing You won, Restart and Exit"> 
 
 *Game screenshots from v0.2.13 in a 480 × 640 Android emulator.*
 
