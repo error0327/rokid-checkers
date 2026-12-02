@@ -18,6 +18,7 @@ import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
 import android.os.SystemClock;
+import android.text.TextUtils;
 import android.view.Gravity;
 import android.view.KeyEvent;
 import android.view.MotionEvent;
@@ -340,10 +341,8 @@ public final class MainActivity extends Activity {
     private void showDisplaySettings() {
         settingsPage = SettingsPage.POSITION;
         LinearLayout panel = createPanel(false);
-        addBoardHeader(panel, getString(R.string.display_position));
-        settingValue = label("", 20, true);
-        panel.addView(settingValue, new LinearLayout.LayoutParams(-1, dp(32)));
-        addControlRow(panel,
+        settingValue = addBoardHeader(panel, getString(R.string.display_position));
+        addControlRow(panel, 36,
                 button(getString(R.string.move_up), () -> adjustDisplay(positionSteps - 1)),
                 button(getString(R.string.move_down), () -> adjustDisplay(positionSteps + 1)),
                 button(getString(R.string.done), this::finishSetting));
@@ -403,7 +402,7 @@ public final class MainActivity extends Activity {
         panel.addView(label(getString(title), 24, true));
         settingValue = label(value, 22, true);
         panel.addView(settingValue, new LinearLayout.LayoutParams(-1, dp(50)));
-        addControlRow(panel,
+        addControlRow(panel, 46,
                 button(getString(R.string.previous_option), () -> change.accept(-1)),
                 button(getString(R.string.next_option), () -> change.accept(1)),
                 button(getString(R.string.done), this::finishSetting));
@@ -464,17 +463,15 @@ public final class MainActivity extends Activity {
 
     private void showGame() {
         LinearLayout panel = createPanel(true);
-        addBoardHeader(panel, "CHECKERS  /  " + LEVELS[levelIndex].label);
-        status = label("", 20, true);
-        panel.addView(status, new LinearLayout.LayoutParams(-1, dp(32)));
+        status = addBoardHeader(panel, LEVELS[levelIndex].label);
         speak = button(getString(R.string.mic), this::toggleMic);
         manual = button(getString(R.string.manual_move), () -> cycle(1));
         Button menu = button("Menu", this::showMenu);
         undoButton = isEasy() ? button("", this::undoLastTurn) : null;
         if (undoButton == null) {
-            addControlRow(panel, speak, manual, menu);
+            addControlRow(panel, 36, speak, manual, menu);
         } else {
-            addControlRow(panel, speak, manual, undoButton, menu);
+            addControlRow(panel, 36, speak, manual, undoButton, menu);
         }
         board = new BoardView(this, this::selectSquare);
         panel.addView(boardWithCountdown(board), new LinearLayout.LayoutParams(-1, 0, 1));
@@ -975,25 +972,31 @@ public final class MainActivity extends Activity {
         return panel;
     }
 
-    private void addBoardHeader(LinearLayout panel, String title) {
-        FrameLayout header = new FrameLayout(this);
+    private TextView addBoardHeader(LinearLayout panel, String title) {
+        LinearLayout header = new LinearLayout(this);
         header.setLayoutDirection(View.LAYOUT_DIRECTION_LTR);
+        header.setGravity(Gravity.CENTER_VERTICAL);
+        header.setMinimumHeight(dp(26));
         panel.addView(header, new LinearLayout.LayoutParams(-1, -2));
-        TextView heading = label(title, 16, true);
-        heading.setPadding(dp(68), 0, dp(68), 0);
-        header.addView(heading, new FrameLayout.LayoutParams(-1, -2));
+        header.addView(label(title, 16, true), new LinearLayout.LayoutParams(-2, -2));
 
-        LinearLayout battery = new LinearLayout(this);
-        battery.setGravity(Gravity.CENTER_VERTICAL);
-        header.addView(battery, new FrameLayout.LayoutParams(-2, -2,
-                Gravity.END | Gravity.CENTER_VERTICAL));
+        TextView message = label("", 18, true);
+        message.setSingleLine();
+        message.setEllipsize(TextUtils.TruncateAt.MARQUEE);
+        message.setMarqueeRepeatLimit(-1);
+        message.setSelected(true);
+        LinearLayout.LayoutParams messageSize = new LinearLayout.LayoutParams(0, -2, 1);
+        messageSize.setMargins(dp(6), 0, dp(6), 0);
+        header.addView(message, messageSize);
+
         batteryIcon = new BatteryIcon(this);
-        battery.addView(batteryIcon, new LinearLayout.LayoutParams(dp(24), dp(14)));
+        header.addView(batteryIcon, new LinearLayout.LayoutParams(dp(24), dp(14)));
         batteryLabel = label("", 14, true);
         LinearLayout.LayoutParams percentageSize = new LinearLayout.LayoutParams(-2, -2);
         percentageSize.setMarginStart(dp(5));
-        battery.addView(batteryLabel, percentageSize);
+        header.addView(batteryLabel, percentageSize);
         renderBattery();
+        return message;
     }
 
     private FrameLayout boardWithCountdown(BoardView boardView) {
@@ -1128,9 +1131,9 @@ public final class MainActivity extends Activity {
         }
     }
 
-    private void addControlRow(LinearLayout panel, Button... buttons) {
+    private void addControlRow(LinearLayout panel, int heightDp, Button... buttons) {
         LinearLayout row = new LinearLayout(this);
-        panel.addView(row, new LinearLayout.LayoutParams(-1, dp(46)));
+        panel.addView(row, new LinearLayout.LayoutParams(-1, dp(heightDp)));
         for (Button button : buttons) {
             row.addView(button, buttonSize());
         }

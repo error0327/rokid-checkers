@@ -10,8 +10,8 @@ android {
         applicationId 'com.rokidstarter.hello'
         minSdk 31
         targetSdk 35
-        versionCode 15
-        versionName '0.2.13'
+        versionCode 16
+        versionName '0.2.14'
         ndk {
             abiFilters 'arm64-v8a', 'armeabi-v7a', 'x86_64'
         }
@@ -20,6 +20,12 @@ android {
     compileOptions {
         sourceCompatibility JavaVersion.VERSION_17
         targetCompatibility JavaVersion.VERSION_17
+    }
+
+    applicationVariants.configureEach { variant ->
+        variant.outputs.configureEach {
+            outputFileName = 'Rokid-Checkers.apk'
+        }
     }
 }
 
