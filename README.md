@@ -4,7 +4,7 @@ Call out a move, watch your checker slide into place, and see what the computer 
 
 <img src="docs/images/undo-easy.png" width="230" alt="Easy mode midway through a match with Undo 3 selected"> <img src="docs/images/game-over-player-wins.png" width="230" alt="Game Over showing You won, Restart and Exit"> 
 
-*Game screenshots from v0.2.14 in a 480 × 640 Android emulator.*
+*Game screenshots from v0.2.15 in a 480 × 640 Android emulator.*
 
 **[Download Rokid-Checkers.apk](https://github.com/error0327/rokid-checkers/releases/latest/download/Rokid-Checkers.apk)** · [Release notes](https://github.com/error0327/rokid-checkers/releases/latest)
 

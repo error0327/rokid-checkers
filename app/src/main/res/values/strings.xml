@@ -25,7 +25,7 @@
     <string name="previous_option">Previous</string>
     <string name="next_option">Next</string>
     <string name="mic">Mic</string>
-    <string name="manual_move">Swipe moves</string>
+    <string name="manual_move">Swipe</string>
     <string name="confirm_move">Confirm</string>
     <string name="mic_selected">Mic selected · Tap to speak</string>
     <string name="choose_move">Choose your move</string>
